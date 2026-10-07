@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
-  <!-- Deathly Hallows / HORCRUX Symbol -->
   <!-- Outer Triangle -->
-  <polygon points="250,30 35,420 465,420" fill="none" stroke="#e14d2a" stroke-width="36" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <polygon points="250,30 35,420 465,420" fill="none" stroke="#ffffff" stroke-width="36" stroke-linejoin="miter" stroke-miterlimit="3"/>
   <!-- Central Vertical Line (Elder Wand) -->
-  <line x1="250" y1="20" x2="250" y2="420" stroke="#e14d2a" stroke-width="36" stroke-linecap="square"/>
+  <line x1="250" y1="20" x2="250" y2="420" stroke="#ffffff" stroke-width="36" stroke-linecap="square"/>
   <!-- Inscribed Circle (Resurrection Stone) -->
-  <!-- The incenter of an equilateral triangle with vertices (250,30), (35,420), (465,420) has incenter y = 290 and inradius r = 130 -->
-  <circle cx="250" cy="290" r="130" fill="none" stroke="#e14d2a" stroke-width="36"/>
+  <circle cx="250" cy="290" r="130" fill="none" stroke="#ffffff" stroke-width="36"/>
 </svg>
