@@ -31,12 +31,12 @@ const PROJECTS: ProjectItem[] = [
     image: '/work/github-profile.png',
   },
   {
-    id: 'ctf-writeup',
+    id: 'tlsfp',
     index: '03',
-    title: 'CTF-Writeup',
-    category: 'Competition writeup',
-    url: 'https://github.com/receptacle-pot',
-    image: '/work/github-profile.png',
+    title: 'TLSFP',
+    category: 'TLS Fingerprinting',
+    url: 'https://tlsfp.vercel.app/',
+    image: '/work/tlsfp.png',
   },
   {
     id: 'ctf-writeup-2',
