@@ -14,6 +14,7 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
   const mediaRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const particlesWrapperRef = useRef<HTMLDivElement>(null);
+  const particlesScrollRef = useRef<HTMLDivElement>(null);
 
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
@@ -31,6 +32,7 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
 
     const copyEl = copyRef.current;
     const particlesEl = particlesWrapperRef.current;
+    const particlesScrollEl = particlesScrollRef.current;
     const lines = [line1Ref.current, line2Ref.current, line3Ref.current].filter(Boolean);
     const fades = [pRef.current, contactRef.current, scrollRef.current].filter(Boolean);
 
@@ -95,34 +97,45 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
     // =========================================================================
     const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
 
-    // Text copy parallax scroll & fade
+    // Text copy parallax scroll, fade & subtle blur
     if (copyEl) {
-      gsap.to(copyEl, {
-        yPercent: -10,
-        opacity: 0.15,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero-pin',
-          start: 'top top',
-          end: 'bottom 30%',
-          scrub: true,
-        },
-      });
+      gsap.fromTo(
+        copyEl,
+        { yPercent: 0, opacity: 1, filter: 'blur(0px)' },
+        {
+          yPercent: -10,
+          opacity: 0.15,
+          filter: 'blur(6px)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero-pin',
+            start: 'top top',
+            end: 'bottom 30%',
+            scrub: true,
+          },
+        }
+      );
     }
 
-    // Particle dot structure parallax scroll movement & scaling
-    if (particlesEl) {
-      gsap.to(particlesEl, {
-        yPercent: isDesktop ? 12 : 8,
-        scale: 1.1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '#hero-pin',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
+    // Particle dot structure parallax scroll movement, scaling, fade & progressive blur
+    if (particlesScrollEl) {
+      gsap.fromTo(
+        particlesScrollEl,
+        { yPercent: 0, scale: 1, opacity: 1, filter: 'blur(0px)' },
+        {
+          yPercent: isDesktop ? 12 : 8,
+          scale: 1.1,
+          opacity: 0.15,
+          filter: 'blur(10px)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero-pin',
+            start: 'top top',
+            end: 'bottom 30%',
+            scrub: true,
+          },
+        }
+      );
     }
 
     return () => {
@@ -152,16 +165,21 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
           className="absolute -left-8 -top-8 aspect-square w-[26%] max-w-48 rounded-full bg-vermilion sm:-left-12 sm:-top-12 lg:-left-14 lg:-top-14"
         />
 
-        {/* Particles Canvas Container with scroll motion */}
+        {/* Particles Canvas Container with scroll motion & blur */}
         <div
           ref={particlesWrapperRef}
           className="absolute inset-0 will-change-transform"
           data-hero-particles
         >
-          <ParticleEffect
-            onReady={onParticleReady}
-            interactive={true}
-          />
+          <div
+            ref={particlesScrollRef}
+            className="h-full w-full will-change-[filter,opacity,transform]"
+          >
+            <ParticleEffect
+              onReady={onParticleReady}
+              interactive={true}
+            />
+          </div>
         </div>
 
         {/* Figure Caption */}
