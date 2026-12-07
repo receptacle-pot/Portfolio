@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ParticleEffect } from './ParticleEffect';
@@ -10,6 +10,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
+  const [isDiscVisible, setIsDiscVisible] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
@@ -26,9 +27,16 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
   const arrowRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
+    const onDiscHandoff = () => setIsDiscVisible(true);
+    window.addEventListener('site:loader-done', onDiscHandoff, { once: true });
+
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      return () => {
+        window.removeEventListener('site:loader-done', onDiscHandoff);
+      };
+    }
 
     const copyEl = copyRef.current;
     const particlesEl = particlesWrapperRef.current;
@@ -56,8 +64,13 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
       }
     };
 
+    const handleLoaderDone = () => {
+      setIsDiscVisible(true);
+      playReveal();
+    };
+
     window.addEventListener('site:loader-reveal', playReveal, { once: true });
-    window.addEventListener('site:loader-done', playReveal, { once: true });
+    window.addEventListener('site:loader-done', handleLoaderDone, { once: true });
     const safetyTimer = setTimeout(() => {
       playReveal();
     }, 1600);
@@ -141,7 +154,8 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
     return () => {
       clearTimeout(safetyTimer);
       window.removeEventListener('site:loader-reveal', playReveal);
-      window.removeEventListener('site:loader-done', playReveal);
+      window.removeEventListener('site:loader-done', handleLoaderDone);
+      window.removeEventListener('site:loader-done', onDiscHandoff);
     };
   }, []);
 
@@ -158,10 +172,11 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
         className="relative min-h-[72vh] w-full lg:min-h-auto lg:w-1/2"
         data-hero-media
       >
-        {/* Vermilion Disc bleeding off the top-left corner */}
+        {/* Vermilion Disc bleeding off the top-left corner (revealed cleanly when loader hands off) */}
         <div
           aria-hidden="true"
           data-hero-disc
+          style={{ opacity: isDiscVisible ? 1 : 0 }}
           className="absolute -left-8 -top-8 aspect-square w-[26%] max-w-48 rounded-full bg-vermilion sm:-left-12 sm:-top-12 lg:-left-14 lg:-top-14"
         />
 

@@ -94,6 +94,9 @@ export const SiteLoader: React.FC<SiteLoaderProps> = ({ onComplete }) => {
           window.dispatchEvent(new CustomEvent('site:loader-reveal'));
         },
         onComplete: () => {
+          if (targetDisc instanceof HTMLElement) {
+            targetDisc.style.opacity = '1';
+          }
           sessionStorage.setItem('ddark-loader-seen', '1');
           window.dispatchEvent(new CustomEvent('site:loader-done'));
           setHasDismissed(true);
