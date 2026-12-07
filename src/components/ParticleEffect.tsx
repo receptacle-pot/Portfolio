@@ -80,7 +80,7 @@ export const ParticleEffect: React.FC<ParticleEffectProps> = ({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // Compute proportional fit preserving aspect ratio
-      const imgAspect = dotData.aspectRatio; // 768 / 1024 = 0.75
+      const imgAspect = dotData.aspectRatio;
       const containerAspect = width / height;
 
       let drawWidth = width;
@@ -105,8 +105,8 @@ export const ParticleEffect: React.FC<ParticleEffectProps> = ({
       }
 
       // Base dot scale proportional to canvas draw dimensions
-      const scaleRef = drawWidth / dotData.imageWidth; // canvas scale factor relative to 768px image
-      const baseRadius = Math.max(1.1, particleSize * (scaleRef * 1.05));
+      const scaleRef = drawWidth / dotData.imageWidth;
+      const baseRadius = Math.max(0.85, particleSize * (scaleRef * 1.05));
 
       for (let i = 0; i < count; i++) {
         const [nx, ny, rRel] = rawDots[i];
@@ -115,7 +115,7 @@ export const ParticleEffect: React.FC<ParticleEffectProps> = ({
 
         origX[i] = targetX;
         origY[i] = targetY;
-        radii[i] = Math.max(0.7, baseRadius * rRel);
+        radii[i] = Math.max(0.35, baseRadius * rRel);
 
         if (!isInitialized) {
           // Smooth formation: disperse randomly outwards on first load
