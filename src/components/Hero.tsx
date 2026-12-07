@@ -145,11 +145,11 @@ export const Hero: React.FC<HeroProps> = ({ onParticleReady }) => {
         className="relative min-h-[72vh] w-full lg:min-h-auto lg:w-1/2"
         data-hero-media
       >
-        {/* Vermilion Disc positioned in top-left corner */}
+        {/* Vermilion Disc bleeding off the top-left corner */}
         <div
           aria-hidden="true"
           data-hero-disc
-          className="absolute left-4 top-4 aspect-square w-[18%] max-w-36 rounded-full bg-vermilion sm:left-6 sm:top-6 lg:left-[5%] lg:top-[5%]"
+          className="absolute -left-8 -top-8 aspect-square w-[26%] max-w-48 rounded-full bg-vermilion sm:-left-12 sm:-top-12 lg:-left-14 lg:-top-14"
         />
 
         {/* Particles Canvas Container with scroll motion */}
